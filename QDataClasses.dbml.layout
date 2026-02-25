@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="QDataClasses">
+  <DataContextMoniker Name="/QDataClassesDataContext" />
+  <nestedChildShapes>
+    <classShape Id="22befc61-6460-4369-b3c3-a00a6dec8356" absoluteBounds="3.5, 0.875, 2, 1.7708968098958329">
+      <DataClassMoniker Name="/QDataClassesDataContext/detail_penjualan" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0c1b4634-fbec-439f-b648-0107d3c27950" absoluteBounds="3.515, 1.335, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="a6b7da23-d6d1-49cb-9364-4b6f6ea36621" absoluteBounds="0.75, 1, 2, 1.5785953776041663">
+      <DataClassMoniker Name="/QDataClassesDataContext/penjualan" />
+      <nestedChildShapes>
+        <elementListCompartment Id="26ee8cd5-d1c0-425b-89ca-8879c02013ea" absoluteBounds="0.765, 1.46, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="79c899b9-c5ad-496c-95cf-bd651290ae0e" absoluteBounds="0.75, 3.875, 2, 1.7708968098958326">
+      <DataClassMoniker Name="/QDataClassesDataContext/produk" />
+      <nestedChildShapes>
+        <elementListCompartment Id="608dd45f-3df0-4588-91cd-134a788674ff" absoluteBounds="0.765, 4.335, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="427d547a-2716-42ba-83e0-b8fda02a19fe" absoluteBounds="3.75, 3.75, 2, 1.3862939453125005">
+      <DataClassMoniker Name="/QDataClassesDataContext/user" />
+      <nestedChildShapes>
+        <elementListCompartment Id="117b5cfa-e7d9-40f2-a6fe-be3dda444fca" absoluteBounds="3.765, 4.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.75 : 1.78929768880208); (3.5 : 1.78929768880208)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QDataClassesDataContext/penjualan/penjualan_detail_penjualan" />
+      <nodes>
+        <classShapeMoniker Id="a6b7da23-d6d1-49cb-9364-4b6f6ea36621" />
+        <classShapeMoniker Id="22befc61-6460-4369-b3c3-a00a6dec8356" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 5.42234537760417); (3.59375 : 5.42234537760417); (3.59375 : 2.64589680989583)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/QDataClassesDataContext/produk/produk_detail_penjualan" />
+      <nodes>
+        <classShapeMoniker Id="79c899b9-c5ad-496c-95cf-bd651290ae0e" />
+        <classShapeMoniker Id="22befc61-6460-4369-b3c3-a00a6dec8356" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

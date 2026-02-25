@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="ManajemenPersediaan" Class="QDataClassesDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=LaptopDika\SQLEXPRESS;Initial Catalog=ManajemenPersediaan;Integrated Security=True;Trust Server Certificate=True" SettingsObjectName="Manajemen_Persediaan_untuk_Toko_Kecil.Properties.Settings" SettingsPropertyName="ManajemenPersediaanConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.detail_penjualan" Member="detail_penjualans">
+    <Type Name="detail_penjualan">
+      <Column Name="id_detail" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="id_penjualan" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="id_produk" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="jumlah" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="subtotal" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Association Name="penjualan_detail_penjualan" Member="penjualan" ThisKey="id_penjualan" OtherKey="id_penjualan" Type="penjualan" IsForeignKey="true" />
+      <Association Name="produk_detail_penjualan" Member="produk" ThisKey="id_produk" OtherKey="id_produk" Type="produk" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.penjualan" Member="penjualans">
+    <Type Name="penjualan">
+      <Column Name="id_penjualan" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="tanggal" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="total" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Column Name="metode_pembayaran" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Association Name="penjualan_detail_penjualan" Member="detail_penjualans" ThisKey="id_penjualan" OtherKey="id_penjualan" Type="detail_penjualan" />
+    </Type>
+  </Table>
+  <Table Name="dbo.produk" Member="produks">
+    <Type Name="produk">
+      <Column Name="id_produk" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="nama_produk" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="kategori" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="stok" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="harga" Type="System.Decimal" DbType="Decimal(12,2)" CanBeNull="true" />
+      <Association Name="produk_detail_penjualan" Member="detail_penjualans" ThisKey="id_produk" OtherKey="id_produk" Type="detail_penjualan" />
+    </Type>
+  </Table>
+  <Table Name="dbo.users" Member="users">
+    <Type Name="user">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="username" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="password_hash" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+</Database>
